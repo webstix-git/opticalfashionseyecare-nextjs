@@ -63,8 +63,8 @@ export default function ContactPage() {
         <main id="main">
           <PageHero
             crumb="Contact"
-            image="/images/about-doctor-patient.jpg"
-            imagePosition="72% 18%"
+            image="/images/contact-hero.jpg"
+            imagePosition="55% 18%"
             lightOverlay
             title="We're Here to Help"
             intro="Find our clinic hours and locations, fill out your patient forms, or schedule an appointment in the patient portal or by phone."
