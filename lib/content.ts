@@ -744,9 +744,9 @@ export const careServices: NavLink[] = [
 export const footerServices = careServices;
 
 export const examPhoto: ImageContent & { alt: string; position?: string } = {
-  photo: "Photo: optometrist adjusting the phoropter during a comprehensive exam",
+  photo: "Photo: optometrist reviewing a retinal scan with a patient",
   src: "/images/comprehensive-exam-eye-drops.jpg",
-  alt: "Optical Fashions optometrist adjusting the phoropter during a comprehensive eye exam",
+  alt: "Optical Fashions optometrist reviewing a retinal scan on a monitor with a patient during a comprehensive eye exam",
 };
 
 export const examAges: { label: string; text: string }[] = [
