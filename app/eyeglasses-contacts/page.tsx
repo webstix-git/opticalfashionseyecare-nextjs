@@ -210,9 +210,9 @@ export default function EyeglassesContactsPage() {
             </div>
             <div data-reveal="" className={`${styles.media} ${styles.landscape}`}>
               <ImageSlot
-                placeholder="Photo: patient trying on eyewear in the optical shop"
+                placeholder="Photo: Optical Fashions team member guiding a patient through contact lens insertion"
                 src="/images/service-contact-lenses.jpg"
-                alt="Patient smiling while trying on glasses in the Optical Fashions optical shop"
+                alt="Optical Fashions team member guiding a patient practicing contact lens insertion at the clinic"
                 sizes="(max-width: 900px) 100vw, 50vw"
               />
             </div>

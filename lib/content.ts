@@ -808,9 +808,9 @@ export const surgeryCare: (ImageContent & { title: string; body: string; include
     title: "Cataract Surgery Care",
     body: "When a cataract affects your daily life, we refer you to a surgeon and provide care before and after your procedure.",
     includes: ["Surgeon referral", "Pre-op care", "Post-op follow-up"],
-    photo: "Photo: optometrist reviewing results with a patient",
+    photo: "Photo: optometrist adjusting the phoropter during a patient exam",
     src: "/images/about-doctor-patient.jpg",
-    alt: "Optical Fashions optometrist reviewing eye exam results with a patient",
+    alt: "Optical Fashions optometrist adjusting the phoropter for a patient during an eye exam",
     position: "center 30%",
   },
   {
