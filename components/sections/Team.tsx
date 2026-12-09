@@ -8,7 +8,7 @@ export default function Team() {
         <div data-reveal="" className={styles.media}>
           <Image
             src="/images/home-team-doctors.jpg"
-            alt="Optical Fashions optometrist smiling with a patient during an eye exam"
+            alt="Optical Fashions exterior sign on the clinic building"
             width={1600}
             height={1200}
             sizes="(max-width: 900px) 100vw, 560px"

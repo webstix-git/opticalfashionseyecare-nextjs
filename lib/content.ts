@@ -212,10 +212,10 @@ export const contactLensTypes = [
 
 export const eyewearPhotos: (ImageContent & { alt?: string; position?: string })[] = [
   {
-    photo: "Photo: patient trying on designer frames at the mirror",
+    photo: "Photo: patient wearing designer frames in the optical shop",
     src: "/images/eyewear/home-frame-try-on.jpg",
-    alt: "Patient smiling in the mirror while trying on glasses at Optical Fashions",
-    position: "72% 38%",
+    alt: "Patient wearing designer eyeglasses in the Optical Fashions optical shop",
+    position: "35% 40%",
   },
   {
     photo: "Photo: frames on display",
@@ -817,8 +817,8 @@ export const surgeryCare: (ImageContent & { title: string; body: string; include
     title: "Other Surgical Care",
     body: "For other eye surgeries, we coordinate with your surgeon and provide follow-up visits so you can recover with doctors who know you.",
     includes: ["Surgeon coordination", "Post-op follow-up"],
-    photo: "Photo: doctor checking in with a patient at a follow-up visit",
+    photo: "Photo: optometrist adjusting the phoropter during a follow-up visit",
     src: "/images/other-surgical-care.jpg",
-    alt: "Optical Fashions optometrist talking with a patient during a follow-up visit",
+    alt: "Optical Fashions optometrist adjusting the phoropter for a patient during a follow-up eye exam",
   },
 ];
