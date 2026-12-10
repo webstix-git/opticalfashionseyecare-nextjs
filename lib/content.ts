@@ -817,8 +817,8 @@ export const surgeryCare: (ImageContent & { title: string; body: string; include
     title: "Other Surgical Care",
     body: "For other eye surgeries, we coordinate with your surgeon and provide follow-up visits so you can recover with doctors who know you.",
     includes: ["Surgeon coordination", "Post-op follow-up"],
-    photo: "Photo: optometrist adjusting the phoropter during a follow-up visit",
+    photo: "Photo: patient smiling in the exam chair during a follow-up visit",
     src: "/images/other-surgical-care.jpg",
-    alt: "Optical Fashions optometrist adjusting the phoropter for a patient during a follow-up eye exam",
+    alt: "Smiling patient talking with an Optical Fashions optometrist in the exam chair during a follow-up visit",
   },
 ];
