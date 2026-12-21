@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import CtaBanner from "@/components/CtaBanner";
-import { contact, emailDomain, emailUser, footerServices, locations, nav, socialLinks } from "@/lib/content";
+import { contact, emailDomain, emailUser, locations, nav, socialLinks } from "@/lib/content";
 import styles from "./SiteFooter.module.css";
 
 const socialIcons: Record<(typeof socialLinks)[number]["name"], ReactNode> = {
@@ -88,12 +88,6 @@ export default function SiteFooter() {
               {nav.map((n) => (
                 <a key={n.label} href={n.href}>
                   {n.label}
-                </a>
-              ))}
-              <h2 className={`${styles.heading} ${styles.headingGroup}`}>Eye Care Services</h2>
-              {footerServices.map((s) => (
-                <a key={s.href} href={s.href}>
-                  {s.label}
                 </a>
               ))}
             </nav>

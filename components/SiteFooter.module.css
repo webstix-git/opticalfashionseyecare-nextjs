@@ -95,10 +95,6 @@
   text-transform: none;
 }
 
-.headingGroup {
-  margin-top: 18px;
-}
-
 .column a {
   color: var(--ink-soft);
   text-decoration: none;

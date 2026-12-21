@@ -31,6 +31,7 @@ export const metadata: Metadata = {
   description: seo.home.description,
   openGraph: { siteName: contact.businessName, locale: "en_US", type: "website", images: [shareImage] },
   twitter: { card: "summary_large_image", images: [shareImage] },
+  verification: { google: "_tBKypA8c73kcwqSk135quefs2YtL6NS3mZX3C96L20" },
 };
 
 export const viewport: Viewport = {
