@@ -2,8 +2,12 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import AccessibilityMenu from "@/components/AccessibilityMenu";
 import BackToTop from "@/components/BackToTop";
+import JsonLd from "@/components/JsonLd";
 import PromoPopup from "@/components/PromoPopup";
 import { a11yInitScript } from "@/lib/a11y-init";
+import { contact } from "@/lib/content";
+import { siteGraph } from "@/lib/schema";
+import { seo, shareImage, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const manrope = localFont({
@@ -21,9 +25,12 @@ const jakarta = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Optometrist in La Crosse & Holmen, WI | Optical Fashions Eye Care Clinic",
-  description:
-    "Personalized eye care in La Crosse and Holmen, Wisconsin since 1962. Eye exams, dry eye, glaucoma, myopia control, contact lenses and designer eyewear.",
+  metadataBase: new URL(siteUrl),
+  applicationName: contact.businessName,
+  title: seo.home.title,
+  description: seo.home.description,
+  openGraph: { siteName: contact.businessName, locale: "en_US", type: "website", images: [shareImage] },
+  twitter: { card: "summary_large_image", images: [shareImage] },
 };
 
 export const viewport: Viewport = {
@@ -38,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: a11yInitScript }} />
       </head>
       <body>
+        <JsonLd graph={siteGraph} />
         {children}
         <BackToTop />
         <AccessibilityMenu />

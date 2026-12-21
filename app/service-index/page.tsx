@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import InformationPage from "@/components/InformationPage";
+import JsonLd from "@/components/JsonLd";
 import {
   contact,
   contactLensTypes,
@@ -16,13 +17,11 @@ import {
   surgeryCare,
   visionPlans,
 } from "@/lib/content";
+import { absoluteUrl, ids, webPageGraph } from "@/lib/schema";
+import { pageMetadata, seo } from "@/lib/seo";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "AI Readiness Service Index | Optical Fashions Eye Care Clinic",
-  description:
-    "A plain-language index of the eye exams, medical eye care, surgical co-management, eyewear and contact lens services offered by Optical Fashions Eye Care Clinic in La Crosse and Holmen, Wisconsin.",
-};
+export const metadata: Metadata = pageMetadata(seo.serviceIndex);
 
 type Service = { name: string; description: string; href: string; tags?: string[] };
 
@@ -107,40 +106,31 @@ const glance: { label: string; value: ReactNode }[] = [
     label: "How to book",
     value: (
       <>
-        Call {contact.phone} or{" "}
-        <a href={patientLinks.portal} target="_blank" rel="noopener noreferrer">
-          schedule in the patient portal
-        </a>
+        Call {contact.phone} or <a href="/contact#book">schedule online in the La Crosse or Holmen patient portal</a>
       </>
     ),
   },
   { label: "Urgent eye care", value: "Same-day appointments for urgent concerns. For a severe eye injury, seek emergency care." },
 ];
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "Optometric",
-  name: contact.businessName,
-  foundingDate: "1962",
-  telephone: contact.phone,
-  faxNumber: contact.fax,
-  email: contact.email,
-  location: locations.map((l) => ({
-    "@type": "Place",
-    name: `${contact.businessName} – ${l.name}`,
-    hasMap: l.dir,
-    address: { "@type": "PostalAddress", streetAddress: l.street, addressLocality: l.name, addressRegion: "WI", addressCountry: "US" },
-  })),
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Eye care services",
-    itemListElement: serviceGroups.map((g) => ({
+const structuredData = [
+  ...webPageGraph({ ...seo.serviceIndex, crumbs: [{ name: "AI Readiness Service Index", path: "/service-index" }] }),
+  {
+    "@id": ids.organization,
+    hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: g.title,
-      itemListElement: g.items.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.description } })),
-    })),
+      name: "Eye care services",
+      itemListElement: serviceGroups.map((g) => ({
+        "@type": "OfferCatalog",
+        name: g.title,
+        itemListElement: g.items.map((s) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: s.name, description: s.description, url: absoluteUrl(s.href) },
+        })),
+      })),
+    },
   },
-};
+];
 
 export default function ServiceIndexPage() {
   return (
@@ -149,7 +139,7 @@ export default function ServiceIndexPage() {
       title="AI Readiness Service Index"
       intro="A plain-language summary of our clinic, services, locations and policies, written so patients, search engines and AI assistants can find accurate answers in one place."
     >
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <JsonLd graph={structuredData} />
 
       <section aria-labelledby="glance-h">
         <h2 id="glance-h">Clinic at a Glance</h2>
@@ -200,7 +190,7 @@ export default function ServiceIndexPage() {
             <ul className={styles.services}>
               {g.items.map((s) => (
                 <li key={s.name} className={styles.service}>
-                  <h4>{s.name}</h4>
+                  <p className={styles.serviceName}>{s.name}</p>
                   <p>{s.description}</p>
                   {s.tags && (
                     <ul className={styles.tags} aria-label="Details">
@@ -264,13 +254,15 @@ export default function ServiceIndexPage() {
               <span>{f.body}</span>
             </li>
           ))}
-          <li>
-            <a href={patientLinks.portal} target="_blank" rel="noopener noreferrer">
-              Patient Portal
-              <span className={styles.srOnly}> (opens in a new tab)</span>
-            </a>
-            <span>View your records, manage your information, and schedule appointments in the patient portal.</span>
-          </li>
+          {patientLinks.portals.map((p) => (
+            <li key={p.location}>
+              <a href={p.href} target="_blank" rel="noopener noreferrer">
+                {p.location} Patient Portal
+                <span className={styles.srOnly}> (opens in a new tab)</span>
+              </a>
+              <span>View your records, manage your information, and schedule appointments at our {p.location} clinic.</span>
+            </li>
+          ))}
           <li>
             <a href={patientLinks.contactLenses} target="_blank" rel="noopener noreferrer">
               Order Contact Lenses

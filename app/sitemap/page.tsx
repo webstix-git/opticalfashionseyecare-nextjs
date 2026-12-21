@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import InformationPage from "@/components/InformationPage";
+import JsonLd from "@/components/JsonLd";
 import { faqGroups, type NavLink } from "@/lib/content";
+import { webPageGraph } from "@/lib/schema";
+import { pageMetadata, seo } from "@/lib/seo";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Sitemap | Optical Fashions Eye Care Clinic",
-  description: "Browse all pages on the Optical Fashions Eye Care Clinic website.",
-};
+export const metadata: Metadata = pageMetadata(seo.sitemap);
 
 const groups: { label: string; href?: string; links: NavLink[] }[] = [
   {
@@ -18,8 +18,10 @@ const groups: { label: string; href?: string; links: NavLink[] }[] = [
     label: "About Us",
     href: "/about",
     links: [
+      { label: "Our Story", href: "/about#about" },
       { label: "Why Choose Us", href: "/about#why" },
       { label: "Our Optometrists", href: "/about#doctors" },
+      { label: "Our Team", href: "/about#team" },
       { label: "Insurance We Accept", href: "/about#insurance" },
       { label: "Careers", href: "/about#careers" },
     ],
@@ -62,11 +64,21 @@ const groups: { label: string; href?: string; links: NavLink[] }[] = [
       { label: "Patient Forms", href: "/contact#forms" },
     ],
   },
+  {
+    label: "Policies & Resources",
+    links: [
+      { label: "AI Readiness Service Index", href: "/service-index" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "AI Policy", href: "/ai-policy" },
+      { label: "Accessibility Statement", href: "/accessibility" },
+    ],
+  },
 ];
 
 export default function SitemapPage() {
   return (
     <InformationPage contentClassName={styles.page} crumb="Sitemap" title="Sitemap" intro="A guide to the information, services, and patient resources available on our website.">
+      <JsonLd graph={webPageGraph({ ...seo.sitemap, crumbs: [{ name: "Sitemap", path: "/sitemap" }] })} />
       <nav aria-label="Sitemap" className={styles.groups}>
         {groups.map((g) => (
           <section key={g.label} className={styles.group} aria-labelledby={`sm-${g.label.replace(/\W+/g, "-").toLowerCase()}`}>

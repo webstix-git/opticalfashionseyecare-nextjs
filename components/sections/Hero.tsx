@@ -18,11 +18,12 @@ export default function Hero() {
   return (
     <section aria-labelledby="hero-h" className={styles.hero}>
       <Image
-        src="/eye-test.jpg?v=20"
+        src="/eye-test.jpg"
         alt="Optical Fashions optometrist smiling with a patient in the exam room"
         fill
-        priority
-        quality={95}
+        loading="eager"
+        fetchPriority="high"
+        quality={85}
         sizes="100vw"
         className={styles.photo}
       />
@@ -31,7 +32,7 @@ export default function Hero() {
         <div data-reveal="" className={styles.content}>
           <p className={styles.kicker}>La Crosse &amp; Holmen, Wisconsin</p>
           <h1 id="hero-h" className={styles.title}>
-            <span className={styles.titleLine}>Professional Eye Care</span>
+            <span className={styles.titleLine}>Professional Eye Care</span>{" "}
             <span className={styles.titleLine}>You Trust</span>
           </h1>
           <p className={styles.lead}>

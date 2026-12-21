@@ -17,27 +17,30 @@ import {
   patientLinks,
   surgeryCare,
 } from "@/lib/content";
+import JsonLd from "@/components/JsonLd";
+import { serviceGraph, webPageGraph } from "@/lib/schema";
+import { pageMetadata, seo } from "@/lib/seo";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Eye Care Services in La Crosse & Holmen, WI | Optical Fashions Eye Care Clinic",
-  description:
-    "Comprehensive eye exams for all ages, medical eye care for dry eye, glaucoma, cataracts, pink eye and myopia control, same-day medical appointments, and LASIK pre- and post-op care in La Crosse and Holmen, WI.",
-};
+export const metadata: Metadata = pageMetadata(seo.eyeCare);
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "/" },
-    { "@type": "ListItem", position: 2, name: "Eye Care Services", item: "/eye-care-services" },
-  ],
-};
+const structuredData = [
+  ...webPageGraph({ ...seo.eyeCare, type: "MedicalWebPage", crumbs: [{ name: "Eye Care Services", path: "/eye-care-services" }] }),
+  ...serviceGraph([
+    {
+      name: "Comprehensive Eye Exams",
+      description: "Routine eye exams for children, adults and seniors covering prescriptions, eye health and early detection of eye disease.",
+      path: "/eye-care-services#exams",
+    },
+    ...medicalConditions.map((c) => ({ name: c.title, description: c.body, path: `/eye-care-services#${c.id}` })),
+    ...surgeryCare.map((s) => ({ name: s.title, description: s.body, path: "/eye-care-services#surgery" })),
+  ]),
+];
 
 export default function EyeCareServicesPage() {
   return (
     <div id="top" className="page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <JsonLd graph={structuredData} />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -201,7 +204,7 @@ export default function EyeCareServicesPage() {
               <div className={styles.surgeryTitle}>
                 <p className="eyebrow">Pre &amp; post-op care</p>
                 <h2 id="surgery-h" className="section-title">
-                  Surgical Care, with Familiar Doctors Before and After
+                  Surgical Care With Familiar Doctors Before and After
                 </h2>
               </div>
               <p className={styles.body}>

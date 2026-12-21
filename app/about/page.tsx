@@ -10,39 +10,15 @@ import About from "@/components/sections/About";
 import Careers from "@/components/sections/Careers";
 import CareTabs from "@/components/CareTabs";
 import MailIcon from "@/components/MailIcon";
+import JsonLd from "@/components/JsonLd";
 import { aboutPagePhoto, contact, doctors, leadership, why, type NavLink } from "@/lib/content";
+import { peopleGraph, webPageGraph } from "@/lib/schema";
+import { pageMetadata, seo } from "@/lib/seo";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "About Us, Our Doctors, Insurance & Careers | Optical Fashions Eye Care Clinic",
-  description:
-    "Locally owned since 1962, Optical Fashions Eye Care Clinic serves La Crosse and Holmen, WI. Meet Dr. Fisher, Dr. Wedig, Dr. Garbrecht, Dr. Theye and Dr. Latham, see the insurance plans we accept, and explore careers with our team.",
-};
+export const metadata: Metadata = pageMetadata(seo.about);
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "/" },
-        { "@type": "ListItem", position: 2, name: "About Us", item: "/about" },
-      ],
-    },
-    ...doctors.map((d) => ({
-      "@type": "Person",
-      name: d.name,
-      jobTitle: "Optometrist",
-      worksFor: { "@type": "Optometric", name: contact.businessName },
-    })),
-    ...leadership.map((p) => ({
-      "@type": "Person",
-      name: p.name,
-      jobTitle: p.role,
-      worksFor: { "@type": "Optometric", name: contact.businessName },
-    })),
-  ],
-};
+const structuredData = [...webPageGraph({ ...seo.about, type: "AboutPage", crumbs: [{ name: "About Us", path: "/about" }] }), ...peopleGraph];
 
 const tabs: NavLink[] = [
   { label: "Our Story", href: "#about" },
@@ -56,7 +32,7 @@ const tabs: NavLink[] = [
 export default function AboutPage() {
   return (
     <div id="top" className="page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <JsonLd graph={structuredData} />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -80,7 +56,7 @@ export default function AboutPage() {
             <div data-reveal="" className={styles.head}>
               <p className="eyebrow">Why patients choose us</p>
               <h2 id="why-h" className="section-title">
-                Not a Corporate Clinic.
+                Not a Corporate Clinic.{" "}
                 <br />
                 Your Neighbors.
               </h2>

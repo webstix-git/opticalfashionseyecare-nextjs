@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import InformationPage from "@/components/InformationPage";
+import JsonLd from "@/components/JsonLd";
 import { contact } from "@/lib/content";
+import { webPageGraph } from "@/lib/schema";
+import { pageMetadata, seo } from "@/lib/seo";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Accessibility Statement | Optical Fashions Eye Care Clinic",
-  description:
-    "Our commitment to an accessible website for everyone, the accessibility features available on this site, and how to get help or report a problem.",
-};
+export const metadata: Metadata = pageMetadata(seo.accessibility);
 
 const features = [
   { title: "Keyboard navigation", text: "Every menu, button and form can be reached with the keyboard, with a clear focus outline." },
@@ -35,6 +34,7 @@ export default function AccessibilityPage() {
       title="Accessibility Statement"
       intro="We want everyone to be able to learn about our clinics, find our services and contact us with confidence."
     >
+      <JsonLd graph={webPageGraph({ ...seo.accessibility, crumbs: [{ name: "Accessibility Statement", path: "/accessibility" }] })} />
       <section>
         <h2>Our Commitment</h2>
         <p>

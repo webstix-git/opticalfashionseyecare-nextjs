@@ -29,7 +29,7 @@ function linkPhones(text: string, keyPrefix: string): ReactNode[] {
   while ((match = pattern.exec(text)) !== null) {
     if (match.index > last) parts.push(...formatInline(text.slice(last, match.index), `${keyPrefix}-pre-${match.index}`));
     const number = match[0];
-    const href = number === contact.phone ? contact.phoneHref : `tel:${number.replace(/\D/g, "")}`;
+    const href = number === contact.phone ? contact.phoneHref : `tel:+1${number.replace(/\D/g, "")}`;
     parts.push(
       <a key={`${keyPrefix}-${match.index}`} href={href}>
         {number}

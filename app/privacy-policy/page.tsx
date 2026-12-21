@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import InformationPage from "@/components/InformationPage";
+import JsonLd from "@/components/JsonLd";
 import { contact } from "@/lib/content";
+import { webPageGraph } from "@/lib/schema";
+import { pageMetadata, seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Optical Fashions Eye Care Clinic",
-  description: "Privacy information for visitors to the Optical Fashions Eye Care Clinic website.",
-};
+export const metadata: Metadata = pageMetadata(seo.privacy);
 
 export default function PrivacyPolicyPage() {
   return (
     <InformationPage crumb="Privacy Policy" title="Privacy Policy" intro="How we handle information collected through this website.">
+      <JsonLd graph={webPageGraph({ ...seo.privacy, crumbs: [{ name: "Privacy Policy", path: "/privacy-policy" }] })} />
       <section>
         <h2>Information We Collect</h2>
         <p>When you use a patient form linked from this website, you may choose to provide information such as your name, contact details, and insurance information. Appointments are scheduled in the patient portal or by phone.</p>

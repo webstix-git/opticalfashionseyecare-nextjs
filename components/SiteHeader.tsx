@@ -101,8 +101,8 @@ export default function SiteHeader() {
           <Image
             src="/images/logo.png"
             alt="Optical Fashions Eye Care Clinic"
-            width={1275}
-            height={733}
+            width={640}
+            height={368}
             loading="eager"
             fetchPriority="high"
             className={styles.logoImage}

@@ -11,7 +11,7 @@ article.page {
   text-align: left;
 }
 
-.code {
+.page .code {
   margin: 0;
   font-family: var(--font-heading);
   font-size: clamp(3.5rem, 10vw, 5.5rem);
@@ -41,31 +41,72 @@ article.page {
   font-weight: 700;
 }
 
-.linkList {
-  margin: 8px 0 0;
-  padding: 0 0 0 20px;
+.groups {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.group {
+  padding: 24px;
+  border: 1px solid var(--card-line);
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.page .groupTitle {
+  margin: 0 0 12px;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.page .linkList {
+  margin: 0;
+  padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  width: 100%;
 }
 
-.linkList li {
-  font-size: 1rem;
-  line-height: 1.5;
+.page .linkList li + li {
+  border-top: 1px solid var(--card-line);
 }
 
-.linkList a {
-  color: var(--ink-soft);
-  font-weight: 500;
+.page .linkList li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--navy);
   text-decoration: none;
 }
 
-.linkList a:hover {
-  color: var(--navy);
+.page .linkList li a:hover {
+  color: var(--navy-dark);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.arrow {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+
+.page .linkList li a:hover .arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 900px) {
+  .groups {
+    grid-template-columns: 1fr;
+  }
 }
 
 .actions {

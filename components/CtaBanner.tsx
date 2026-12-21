@@ -11,7 +11,7 @@ export default function CtaBanner() {
         alt=""
         fill
         sizes="100vw"
-        quality={92}
+        quality={85}
         className={styles.photo}
       />
       <div aria-hidden="true" className={styles.overlay} />

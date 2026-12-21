@@ -13,7 +13,7 @@ export default function Eyewear() {
           <div data-reveal="" className={styles.copy}>
             <p className="eyebrow">Eyeglasses &amp; contacts</p>
             <h2 id="eye-h" className="section-title">
-              Frames You&apos;ll Love Wearing.
+              Frames You&apos;ll Love Wearing
             </h2>
             <p className={styles.body}>
               Browse designer frames and quality lenses with an optician who helps you find a pair that fits your face, your prescription and the way you live. We

@@ -19,22 +19,30 @@ import {
   patientLinks,
   type NavLink,
 } from "@/lib/content";
+import JsonLd from "@/components/JsonLd";
+import { serviceGraph, webPageGraph } from "@/lib/schema";
+import { pageMetadata, seo } from "@/lib/seo";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Eyeglasses & Contact Lenses | Optical Fashions Eye Care Clinic",
-  description:
-    "Designer frames from Gucci, YSL, Coach, Carolina Herrera, Nike and more, quality lenses, contact lens fittings, Stellest lenses for kids with myopia, and savings and promotions in La Crosse and Holmen, WI.",
-};
+export const metadata: Metadata = pageMetadata(seo.eyewear);
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "/" },
-    { "@type": "ListItem", position: 2, name: "Eyeglasses & Contacts", item: "/eyeglasses-contacts" },
-  ],
-};
+const structuredData = [
+  ...webPageGraph({ ...seo.eyewear, crumbs: [{ name: "Eyeglasses & Contacts", path: "/eyeglasses-contacts" }] }),
+  ...serviceGraph([
+    {
+      name: "Designer Eyeglasses",
+      description: `Designer frames fitted by our opticians, including ${designerBrands.slice(0, 4).map((b) => b.name).join(", ")} and more.`,
+      path: "/eyeglasses-contacts#brands",
+    },
+    ...lensOptions.map((l) => ({ name: l.title, description: l.body, path: "/eyeglasses-contacts#lenses" })),
+    { name: "Contact Lens Exams & Fittings", description: `${contactLensTypes.join(", ")}.`, path: "/eyeglasses-contacts#contacts" },
+    {
+      name: "Myopia Control",
+      description: "Options to slow worsening nearsightedness in children, with regular follow-up visits to track progress.",
+      path: "/eyeglasses-contacts#myopia",
+    },
+  ]),
+];
 
 const tabs: NavLink[] = [
   { label: "Designer Frames", href: "#brands" },
@@ -71,7 +79,7 @@ const valueCards = [
 export default function EyeglassesContactsPage() {
   return (
     <div id="top" className="page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <JsonLd graph={structuredData} />
       <a href="#main" className="skip-link">
         Skip to content
       </a>

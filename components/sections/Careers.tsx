@@ -93,7 +93,7 @@ export default function Careers() {
                   <p className={styles.summary}>{r.summary}</p>
                 </div>
                 <div className={styles.roleDuties}>
-                  <h4 className={styles.label}>Their responsibilities include</h4>
+                  <p className={styles.label}>Their responsibilities include</p>
                   <ul className={styles.duties}>
                     {r.duties.map((d) => (
                       <li key={d}>{d}</li>

@@ -141,7 +141,9 @@
 
 .cardTitle {
   margin: 0 0 6px;
+  font-family: var(--font-heading);
   font-size: 1.375rem;
+  line-height: 1.2;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--navy);

@@ -471,7 +471,7 @@ export const faqGroups: { id: string; title: string; items: Faq[] }[] = [
         q: "How do I schedule an appointment?",
         a: "Current patients can schedule routine eye exams through the patient portal. All other exam types, including those that need specialized testing such as **OCT** or **Visual Field (VF)**, should be scheduled by phone. New patients, please call the office. You can reach us at (608) 782-7127.",
         links: [
-          { text: "patient portal", href: patientLinks.portal },
+          { text: "patient portal", href: "/contact#book" },
           { text: "schedule an appointment", href: "/contact#book" },
         ],
       },
@@ -536,7 +536,7 @@ export const faqGroups: { id: string; title: string; items: Faq[] }[] = [
         q: "Can I see my records online?",
         a: "Yes. Our patient portal lets you view your records, manage your information, and schedule appointments securely.",
         links: [
-          { text: "patient portal", href: patientLinks.portal },
+          { text: "patient portal", href: "/contact#book" },
           { text: "schedule appointments", href: "/contact#book" },
         ],
       },
@@ -641,7 +641,9 @@ export const contact = {
   businessName: "Optical Fashions Eye Care Clinic",
   phone: "(608) 782-7127",
   phoneHref: "tel:+16087827127",
+  phoneIntl: "+1-608-782-7127",
   fax: "(608) 782-7124",
+  faxIntl: "+1-608-782-7124",
   email: "frontdesk@opticalfashionseyecare.com",
 };
 

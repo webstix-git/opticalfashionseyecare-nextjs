@@ -48,13 +48,13 @@ export default function Booking() {
 
       <div data-reveal="" className={styles.card}>
         <div className={styles.cardHeader}>
-          <h3 className={styles.cardTitle}>Book your visit</h3>
+          <p className={styles.cardTitle}>Book your visit</p>
           <p className={styles.prompt}>Choose the option that best describes you.</p>
         </div>
 
         <div className={styles.block}>
           <div className={styles.blockHead}>
-            <h4 className={styles.blockTitle}>Current Patients</h4>
+            <h3 className={styles.blockTitle}>Current Patients</h3>
             <span className={`${styles.badge} ${styles.badgeOnline}`}>Book online</span>
           </div>
           <p className={styles.blockText}>Book a routine eye exam through the patient portal. Select your location:</p>
@@ -86,7 +86,7 @@ export default function Booking() {
 
         <div className={styles.block}>
           <div className={styles.blockHead}>
-            <h4 className={styles.blockTitle}>New Patients</h4>
+            <h3 className={styles.blockTitle}>New Patients</h3>
             <span className={`${styles.badge} ${styles.badgeWelcome}`}>Welcome!</span>
           </div>
           <p className={styles.blockText}>

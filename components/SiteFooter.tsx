@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import CtaBanner from "@/components/CtaBanner";
-import { contact, emailDomain, emailUser, locations, nav, socialLinks } from "@/lib/content";
+import { contact, emailDomain, emailUser, footerServices, locations, nav, socialLinks } from "@/lib/content";
 import styles from "./SiteFooter.module.css";
 
 const socialIcons: Record<(typeof socialLinks)[number]["name"], ReactNode> = {
@@ -32,7 +32,7 @@ export default function SiteFooter() {
         <div className={styles.inner}>
           <div className={styles.columns}>
             <div className={styles.brand}>
-              <Image src="/images/logo.png" alt="Optical Fashions Eye Care Clinic" width={1275} height={733} className={styles.logo} />
+              <Image src="/images/logo.png" alt="Optical Fashions Eye Care Clinic" width={640} height={368} className={styles.logo} />
               <p>Personalized eye care for individuals and families in La Crosse and Holmen since 1962.</p>
               <ul className={styles.social}>
                 {socialLinks.map((s) => (
@@ -45,27 +45,30 @@ export default function SiteFooter() {
               </ul>
             </div>
             <div className={styles.locations}>
-              <ul className={styles.addresses} aria-label="Our clinics">
+              <h2 className={styles.srOnly}>Our Clinics</h2>
+              <ul className={styles.addresses}>
                 {locations.map((l) => (
                   <li key={l.name}>
-                    <address>
-                      <span className={styles.addressName}>{l.name} Clinic</span>
-                      <a href={l.dir} target="_blank" rel="noopener noreferrer" aria-label={`${l.name} clinic: ${l.street}, ${l.city} (opens map in a new tab)`}>
-                        {l.street}
-                        <br />
-                        {l.city}
-                      </a>
-                      <a href={contact.phoneHref} className={styles.addressLink}>
-                        {contact.phone}
-                      </a>
-                      <a href={`mailto:${contact.email}`} className={styles.addressLink}>
-                        {emailUser}@<wbr />
-                        {emailDomain}
-                      </a>
-                      <span>Fax: {contact.fax}</span>
-                    </address>
+                    <div>
+                      <h3 className={styles.addressName}>{l.name} Clinic</h3>
+                      <address>
+                        <a href={l.dir} target="_blank" rel="noopener noreferrer" aria-label={`${l.name} clinic: ${l.street}, ${l.city} (opens map in a new tab)`}>
+                          {l.street}
+                          <br />
+                          {l.city}
+                        </a>
+                        <a href={contact.phoneHref} className={styles.addressLink}>
+                          {contact.phone}
+                        </a>
+                        <a href={`mailto:${contact.email}`} className={styles.addressLink}>
+                          {emailUser}@<wbr />
+                          {emailDomain}
+                        </a>
+                        <span>Fax: {contact.fax}</span>
+                      </address>
+                    </div>
                     <div className={styles.hoursLocation}>
-                      <h3>Clinic Hours</h3>
+                      <p className={styles.hoursTitle}>Clinic Hours</p>
                       <dl>
                         {l.hours.map((h) => (
                           <div key={h.days} className={h.time === "Closed" ? styles.closed : undefined}>
@@ -85,6 +88,12 @@ export default function SiteFooter() {
               {nav.map((n) => (
                 <a key={n.label} href={n.href}>
                   {n.label}
+                </a>
+              ))}
+              <h2 className={`${styles.heading} ${styles.headingGroup}`}>Eye Care Services</h2>
+              {footerServices.map((s) => (
+                <a key={s.href} href={s.href}>
+                  {s.label}
                 </a>
               ))}
             </nav>

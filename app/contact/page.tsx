@@ -10,38 +10,20 @@ import InsurancePlans from "@/components/InsurancePlans";
 import Booking from "@/components/sections/Booking";
 import LocationCards from "@/components/LocationCards";
 import PhoneIcon from "@/components/PhoneIcon";
+import JsonLd from "@/components/JsonLd";
 import { contact, contactSectionTabs, locations, patientForms, patientLinks } from "@/lib/content";
+import { ids, webPageGraph } from "@/lib/schema";
+import { pageMetadata, seo } from "@/lib/seo";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Contact Us, Hours & Patient Forms | Optical Fashions Eye Care Clinic",
-  description:
-    "Clinic hours and directions for our La Crosse and Holmen, Wisconsin eye care clinics, online patient forms, and how to schedule an appointment.",
-};
+export const metadata: Metadata = pageMetadata(seo.contact);
 
-const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday"];
-
-const office = (city: string, street: string, postalCode: string, hours: { dayOfWeek: string[]; opens: string; closes: string }[]) => ({
-  "@type": "Optometric",
-  name: `${contact.businessName} – ${city}`,
-  hasMap: locations.find((l) => l.name === city)?.dir,
-  telephone: contact.phone,
-  faxNumber: contact.fax,
-  email: contact.email,
-  address: { "@type": "PostalAddress", streetAddress: street, addressLocality: city, addressRegion: "WI", postalCode, addressCountry: "US" },
-  openingHoursSpecification: hours.map((h) => ({ "@type": "OpeningHoursSpecification", ...h })),
+const structuredData = webPageGraph({
+  ...seo.contact,
+  type: "ContactPage",
+  crumbs: [{ name: "Contact Us", path: "/contact" }],
+  extra: { mainEntity: locations.map((l) => ({ "@id": ids.clinic(l.name) })) },
 });
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    office("La Crosse", "2104 WI-16", "54601", [
-      { dayOfWeek: weekdays, opens: "07:30", closes: "17:30" },
-      { dayOfWeek: ["Friday"], opens: "07:30", closes: "14:00" },
-    ]),
-    office("Holmen", "814 S. Main Street", "54636", [{ dayOfWeek: weekdays, opens: "07:30", closes: "17:30" }]),
-  ],
-};
 
 const icon = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
@@ -55,7 +37,7 @@ const FormIcon = () => (
 export default function ContactPage() {
   return (
     <div id="top" className="page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <JsonLd graph={structuredData} />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -66,7 +48,7 @@ export default function ContactPage() {
             image="/images/contact-hero.jpg"
             imagePosition="55% 18%"
             lightOverlay
-            title="We're Here to Help"
+            title="Contact Us"
             intro="Find our clinic hours and locations, fill out your patient forms, or schedule an appointment in the patient portal or by phone."
           />
 

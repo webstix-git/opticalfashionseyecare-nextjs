@@ -1,11 +1,16 @@
 import type { NextConfig } from "next";
+import { redirects } from "./lib/redirects";
 
 const nextConfig: NextConfig = {
   images: {
-    unoptimized: true,
+    formats: ["image/webp"],
+    qualities: [75, 85],
+    localPatterns: [{ pathname: "/**", search: "" }],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  skipTrailingSlashRedirect: true,
   async redirects() {
-    return [{ source: "/insurance", destination: "/about#insurance", permanent: true }];
+    return redirects;
   },
 };
 

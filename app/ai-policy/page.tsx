@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import InformationPage from "@/components/InformationPage";
+import JsonLd from "@/components/JsonLd";
 import { contact } from "@/lib/content";
+import { webPageGraph } from "@/lib/schema";
+import { pageMetadata, seo } from "@/lib/seo";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "AI Policy | Optical Fashions Eye Care Clinic",
-  description:
-    "How Optical Fashions Eye Care Clinic uses artificial intelligence, what we never use it for, how we protect patient privacy, and how to get accurate information about our clinic.",
-};
+export const metadata: Metadata = pageMetadata(seo.aiPolicy);
 
 const summary = [
   "Our optometrists make every clinical decision. AI never diagnoses, treats or prescribes.",
@@ -38,6 +37,7 @@ export default function AiPolicyPage() {
       title="AI Policy"
       intro="How we use artificial intelligence responsibly, what we never use it for, and how we protect your privacy."
     >
+      <JsonLd graph={webPageGraph({ ...seo.aiPolicy, crumbs: [{ name: "AI Policy", path: "/ai-policy" }] })} />
       <aside className={styles.summary} aria-labelledby="ai-summary-h">
         <h2 id="ai-summary-h">The Short Version</h2>
         <ul>

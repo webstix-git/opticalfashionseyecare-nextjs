@@ -13,7 +13,7 @@ type Props = {
   lightOverlay?: boolean;
   /** A long, gradual fade that clears before the right side of the photo. */
   softOverlay?: boolean;
-  /** Shows the photo at its exact pixel size, uncropped and served as the original file. */
+  /** Shows the photo at this exact display size, uncropped. */
   imageSize?: { width: number; height: number };
   actions?: ReactNode;
 };
@@ -29,9 +29,19 @@ export default function PageHero({ title, intro, crumb, image, imagePosition = "
       <section className={`${styles.hero} ${lightOverlay ? styles.lightOverlay : ""} ${softOverlay ? styles.softOverlay : ""}`} style={heroStyle}>
         <div className={styles.media}>
           {imageSize ? (
-            <Image src={image} alt="" width={imageSize.width} height={imageSize.height} priority unoptimized className={styles.exactPhoto} />
+            <Image src={image} alt="" width={imageSize.width} height={imageSize.height} loading="eager" fetchPriority="high" quality={85} className={styles.exactPhoto} />
           ) : (
-            <Image src={image} alt="" fill priority sizes="(max-width: 1023px) 100vw, 1024px" className={styles.photo} style={{ objectPosition: imagePosition }} />
+            <Image
+              src={image}
+              alt=""
+              fill
+              loading="eager"
+              fetchPriority="high"
+              quality={85}
+              sizes="(max-width: 1023px) 100vw, 1024px"
+              className={styles.photo}
+              style={{ objectPosition: imagePosition }}
+            />
           )}
         </div>
         <div aria-hidden="true" className={styles.overlay} />

@@ -7,26 +7,28 @@ import FaqList from "@/components/FaqList";
 import PhoneIcon from "@/components/PhoneIcon";
 import MailIcon from "@/components/MailIcon";
 import { contact, emailDomain, emailUser, faqGroups } from "@/lib/content";
+import JsonLd from "@/components/JsonLd";
+import { plainText, webPageGraph } from "@/lib/schema";
+import { pageMetadata, seo } from "@/lib/seo";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Frequently Asked Questions | Optical Fashions Eye Care Clinic",
-  description:
-    "Answers about appointments, insurance, eye exams, medical eye care, myopia control, glasses and contact lenses at our La Crosse and Holmen, Wisconsin offices.",
-};
+export const metadata: Metadata = pageMetadata(seo.faq);
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqGroups.flatMap((g) =>
-    g.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  ),
-};
+const structuredData = webPageGraph({
+  ...seo.faq,
+  type: "FAQPage",
+  crumbs: [{ name: "FAQ", path: "/faq" }],
+  extra: {
+    mainEntity: faqGroups.flatMap((g) =>
+      g.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })),
+    ),
+  },
+});
 
 export default function FaqPage() {
   return (
     <div id="top" className="page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <JsonLd graph={structuredData} />
       <a href="#main" className="skip-link">
         Skip to content
       </a>

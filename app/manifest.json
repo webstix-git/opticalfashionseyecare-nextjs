@@ -1,6 +1,8 @@
 {
   "name": "Optical Fashions Eye Care Clinic",
   "short_name": "Optical Fashions",
+  "description": "Eye exams, medical eye care, contact lenses and designer eyewear in La Crosse and Holmen, WI. Locally owned eye care clinic since 1962.",
+  "start_url": "/",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",

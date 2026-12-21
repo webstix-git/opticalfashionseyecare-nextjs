@@ -95,6 +95,10 @@
   text-transform: none;
 }
 
+.headingGroup {
+  margin-top: 18px;
+}
+
 .column a {
   color: var(--ink-soft);
   text-decoration: none;
@@ -150,8 +154,20 @@
   line-height: 1.5;
 }
 
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .addressName {
-  margin-bottom: 4px;
+  margin: 0 0 10px;
   font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 700;
@@ -181,7 +197,7 @@
   border-top: 1px dashed var(--card-line);
 }
 
-.hoursLocation h3 {
+.hoursTitle {
   margin: 0 0 6px;
   font-family: var(--font-heading);
   font-size: 0.75rem;
