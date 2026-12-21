@@ -43,6 +43,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${manrope.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: a11yInitScript }} />
+        <script
+          defer
+          data-site="fdd2427d24ed47ac"
+          data-endpoint="https://c--35090d08-71c8-4bb1-86cf-86e94c6a308a-prod.lovable.cloud/functions/v1/track-event"
+          src="https://midwestfamilyportal.com/track.js"
+        />
       </head>
       <body>
         <JsonLd graph={siteGraph} />
