@@ -44,6 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${manrope.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <head>
+        <GoogleTag />
         <script dangerouslySetInnerHTML={{ __html: a11yInitScript }} />
         <script
           defer
@@ -53,7 +54,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
-        <GoogleTag />
         <JsonLd graph={siteGraph} />
         {children}
         <BackToTop />
