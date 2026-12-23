@@ -2,7 +2,9 @@ interface GoogleTagProps {
   id?: string;
 }
 
-export default function GoogleTag({ id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID }: GoogleTagProps) {
+export default function GoogleTag({
+  id = process.env.NEXT_PUBLIC_GTM_ID || process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
+}: GoogleTagProps) {
   if (!id) return null;
 
   return (
