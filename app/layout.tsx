@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import AccessibilityMenu from "@/components/AccessibilityMenu";
 import BackToTop from "@/components/BackToTop";
+import GoogleTag from "@/components/GoogleTag";
 import JsonLd from "@/components/JsonLd";
 import PromoPopup from "@/components/PromoPopup";
 import { a11yInitScript } from "@/lib/a11y-init";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
+        <GoogleTag />
         <JsonLd graph={siteGraph} />
         {children}
         <BackToTop />
