@@ -719,16 +719,18 @@ export const medicalPlans: InsurancePlan[] = [
 ];
 
 // These online forms live on the clinic's current website. Re-host them before the domain moves to this site.
-export const patientForms: { title: string; body: string; href?: string }[] = [
+export const patientForms: { title: string; body: string; href?: string; buttonId: string }[] = [
   {
     title: "New Patient Form",
     body: "For your first visit. Covers your contact details, insurance, previous eye doctor, medications and allergies.",
     href: "https://forms.gle/enw6rEEZe6Z9qyz68",
+    buttonId: "new-patient-form-btn",
   },
   {
     title: "Release of Health Information",
     body: "Authorize us to send or receive copies of your eye care records, for example to or from another doctor.",
     href: "https://forms.gle/h3vCV8uuXPXMPhGx8",
+    buttonId: "release-health-info-form-btn",
   },
 ];
 

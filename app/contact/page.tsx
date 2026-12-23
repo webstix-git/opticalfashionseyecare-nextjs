@@ -150,11 +150,11 @@ export default function ContactPage() {
                       <p className={styles.formText}>{f.body}</p>
                     </div>
                     {f.href ? (
-                      <a href={f.href} target="_blank" rel="noopener noreferrer" className="btn btn-primary" aria-label={`Fill out the ${f.title}`}>
+                      <a id={f.buttonId} href={f.href} target="_blank" rel="noopener noreferrer" className="btn btn-primary" aria-label={`Fill out the ${f.title}`}>
                         Fill Out Form
                       </a>
                     ) : (
-                      <button type="button" className="btn btn-primary" disabled aria-label={`${f.title} is unavailable`}>
+                      <button id={f.buttonId} type="button" className="btn btn-primary" disabled aria-label={`${f.title} is unavailable`}>
                         Fill Out Form
                       </button>
                     )}
